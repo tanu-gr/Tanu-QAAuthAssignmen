@@ -1,0 +1,12 @@
+DataSetID,Scenario,Name,Email,Password,ConfirmPassword,ExpectedResult
+,,,,,,
+TD_01,Valid user,Aditi Sharma,aditi.sharma@test.com,Password123,Password123,201 Created
+TD_02,Duplicate email,Rohan Verma,aditi.sharma@test.com,Password456,Password456,409 Conflict
+TD_03,Invalid email format,Kabir Singh,kabirsingh.com,Password123,Password123,400 Bad Request
+TD_04,Weak password (too short),Neha Gupta,neha.gupta@test.com,Pass1234567,Pass1234567,400 Bad Request
+TD_05,Weak password (letters only),Simran Kaur,simran.kaur@test.com,PasswordOnly,PasswordOnly,400 Bad Request
+TD_06,Unicode name,ತನು ಜಿ ಆರ್,unicode.user@test.com,Password123,Password123,201 Created or 400 per spec
+TD_07,Leading spaces in name,  Manish Patel,manish.patel@test.com,Password123,Password123,Trimmed/validated
+TD_08,Trailing spaces in email,Farhan Khan,farhan.khan@test.com  ,Password123,Password123,Trimmed/validated
+TD_09,Empty fields,,,,,400 Bad Request
+TD_10,Special characters in name,<script>alert(1)</script>,security.test@test.com,Password123,Password123,400 Bad Request or sanitized
